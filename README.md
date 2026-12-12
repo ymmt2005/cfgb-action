@@ -5,8 +5,8 @@ and register the CLI on PATH. Later workflow steps call `cfgb` directly. This is
 an independent open-source project, not affiliated with Cloudflare, Inc.
 
 Pin the Action commit separately from the CLI version. `cfgb-version` is required;
-there is no implicit latest or version range. Linux, macOS and Windows runners
-are supported on amd64 and arm64. Setup needs no content checkout, blog settings,
+there is no implicit latest or version range. Linux and Windows runners are
+supported on amd64 and arm64, and macOS runners on Apple silicon (arm64). Setup needs no content checkout, blog settings,
 caller-configured Node.js, AI credentials or upload credentials. Self-hosted
 runners need internet access and a native `tar` capable of extracting the pinned
 GitHub CLI archive. GitHub-hosted runners provide it.
