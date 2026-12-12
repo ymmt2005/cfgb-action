@@ -7,18 +7,8 @@ import {
   exactVersion,
   installBinary,
   installVerifier,
-  packageManager,
   target,
 } from "../src/install.mjs";
-
-test("package-manager input accepts supported choices and optional omission", () => {
-  assert.equal(packageManager(), "");
-  assert.equal(packageManager(""), "");
-  assert.equal(packageManager("npm"), "npm");
-  assert.equal(packageManager("pnpm"), "pnpm");
-  for (const invalid of ["yarn", "PNPM", "pnpm\nOTHER=value"])
-    assert.throws(() => packageManager(invalid), /package-manager must be/);
-});
 
 test("runner selection covers native release targets and rejects unsupported runners", () => {
   for (const [platform, os] of [
@@ -67,6 +57,8 @@ test("release evidence and asset verification precede executable invocation", as
         { name: "toolchain-requirements.json" },
       ],
     };
+    // Releases before pnpm was removed from CFGB also list a pnpm version,
+    // which setup ignores.
     const requirements = {
       cfgbVersion: "v0.1.0",
       testedNodeVersion: "24.21.0",
@@ -106,7 +98,6 @@ test("release evidence and asset verification precede executable invocation", as
       path: path.join(directory, "cfgb"),
       nodeVersion: "24.21.0",
       npmVersion: "12.2.0",
-      pnpmVersion: "12.8.1",
     });
     assert.deepEqual(events, [
       "verify",
@@ -183,7 +174,6 @@ test("toolchain metadata must be verified and match the selected release before 
     cfgbVersion: "v0.1.0",
     testedNodeVersion: "26.10.0",
     testedNpmVersion: "12.3.1",
-    testedPnpmVersion: "12.9.2",
   };
   for (const scenario of [
     { name: "selected release values", metadata: requirements },
@@ -211,10 +201,6 @@ test("toolchain metadata must be verified and match the selected release before 
       metadata: { ...requirements, testedNpmVersion: undefined },
     },
     {
-      name: "missing pnpm",
-      metadata: { ...requirements, testedPnpmVersion: undefined },
-    },
-    {
       name: "non-string version",
       metadata: { ...requirements, testedNpmVersion: 12 },
     },
@@ -224,7 +210,7 @@ test("toolchain metadata must be verified and match the selected release before 
     },
     {
       name: "output line injection",
-      metadata: { ...requirements, testedPnpmVersion: "12.9.2\nother=value" },
+      metadata: { ...requirements, testedNpmVersion: "12.3.1\nother=value" },
     },
   ]) {
     await t.test(scenario.name, async () => {
@@ -285,7 +271,6 @@ test("toolchain metadata must be verified and match the selected release before 
             path: path.join(directory, "cfgb"),
             nodeVersion: "26.10.0",
             npmVersion: "12.3.1",
-            pnpmVersion: "12.9.2",
           });
           assert.equal(executed, true);
         } else {
