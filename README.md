@@ -11,12 +11,11 @@ caller-configured Node.js, AI credentials or upload credentials. Self-hosted
 runners need internet access and a native `tar` capable of extracting the pinned
 GitHub CLI archive. GitHub-hosted runners provide it.
 
-The optional `package-manager` input selects `npm` or `pnpm` by exporting
-`CFGB_PACKAGE_MANAGER` to subsequent steps in the same job. Omission preserves
-the caller's environment; the CLI defaults to npm when that variable is unset.
-The Action sets the selection; caller steps install the chosen package manager
-using its version output. This input was added after Action `v0.2.0`; use a
-reviewed commit containing it or a subsequent release.
+CFGB installs its renderer with npm; caller steps install the tested Node.js and
+npm versions that the Action reports. Earlier Action releases also had a
+`package-manager` input and a `pnpm-version` output. CFGB no longer supports
+pnpm, and they are removed. Those releases fail on CFGB releases whose metadata
+has no pnpm version; use this release or a later one for them.
 
 ## Verification and outputs
 
@@ -43,7 +42,6 @@ Node.js runtime.
 | `cfgb-path` | Absolute installed executable path |
 | `node-version` | Release metadata's `testedNodeVersion` |
 | `npm-version` | Release metadata's `testedNpmVersion` |
-| `pnpm-version` | Release metadata's `testedPnpmVersion` |
 
 Toolchain outputs are available from Action `v0.2.0`. Missing or invalid
 toolchain metadata fails setup rather than returning guessed versions.
@@ -74,7 +72,6 @@ steps:
     id: cfgb
     with:
       cfgb-version: v0.1.0
-      package-manager: npm
   - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
     with:
       node-version: ${{ steps.cfgb.outputs.node-version }}
@@ -87,9 +84,7 @@ steps:
 ```
 
 Publish `dist/site/` through the hosting provider. This setup Action does not
-build or upload the site. For pnpm, set `package-manager: pnpm` on the setup Action
-and install `pnpm-version` instead. See [usage](docs/usage.md) for that
-example and the
+build or upload the site. See [usage](docs/usage.md) and the
 [example Pages workflow](https://github.com/ymmt2005/cfgb-example/tree/main/.github/workflows).
 
 ## Project ownership
