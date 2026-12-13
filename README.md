@@ -1,5 +1,13 @@
 # CFGB Action — Git-based Blog on Cloudflare
 
+> [!WARNING]
+> **Deprecated.** From v0.8.2, each CFGB release is also published as a
+> container image holding CFGB with its tested Node.js, npm and renderer
+> packages. Build with `ghcr.io/ymmt2005/cfgb:<tag>` instead of this Action and
+> the setup steps around it; see
+> [building in a container](https://github.com/ymmt2005/cfgb/blob/main/docs/hosting.md#building-in-a-container).
+> This Action is no longer maintained.
+
 Install an exact immutable [CFGB release](https://github.com/ymmt2005/cfgb/releases)
 and register the CLI on PATH. Later workflow steps call `cfgb` directly. This is
 an independent open-source project, not affiliated with Cloudflare, Inc.
