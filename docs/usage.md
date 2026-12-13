@@ -1,5 +1,13 @@
 # Using the setup Action
 
+> [!WARNING]
+> **Deprecated.** From v0.8.2, each CFGB release is also published as a
+> container image holding CFGB with its tested Node.js, npm and renderer
+> packages. Build with `ghcr.io/ymmt2005/cfgb:<tag>` instead of this Action and
+> the setup steps around it; see
+> [building in a container](https://github.com/ymmt2005/cfgb/blob/main/docs/hosting.md#building-in-a-container).
+> This Action is no longer maintained.
+
 `cfgb-action` installs the CLI; caller workflows own checkout, runtime prerequisites,
 permissions and hosting. Pin a reviewed full Action commit SHA and independently
 select the exact CLI release. CFGB v0.1.0 implements `build` and `version`.
