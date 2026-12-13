@@ -46,13 +46,10 @@ The Action exports `cfgb-version`, `cfgb-path`, `node-version` and
 needing CFGB runs its own setup. Native CLI failures
 remain step failures. There are no wrappers for CLI operations or deployment.
 
-Cloudflare deployment remains a separate architecture. The default build produces
-an artifact with a Worker, while Workers Builds bootstrap/upload commands are
-future CLI work. Build artifacts are editable static-site output; recorded source
-metadata is diagnostic, not an integrity/provenance security boundary. Executable
-release verification is a separate requirement.
-
-Design contracts for future authoring, migration and upload commands live in
-[CFGB's specifications](https://github.com/ymmt2005/cfgb/tree/main/docs/spec).
-Do not invoke commands absent from the selected release or treat their fixtures
-as already executed acceptance tests.
+Cloudflare deployment is separate from this Action. `cfgb deploy` and
+`cfgb preview` upload a build to Cloudflare Workers, and Workers Builds installs
+CFGB without this Action; see
+[CFGB's publishing guide](https://github.com/ymmt2005/cfgb/blob/main/docs/hosting.md).
+Build artifacts are editable static-site output; recorded source metadata is
+diagnostic, not an integrity/provenance security boundary. Executable release
+verification is a separate requirement.
